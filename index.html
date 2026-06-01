@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetSync — Sistem Penjadwalan Rapat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar-custom {
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 14px 24px;
+        }
+        .navbar-brand-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #58a6ff;
+            letter-spacing: 0.5px;
+        }
+        .navbar-subtitle {
+            font-size: 11px;
+            color: #8b949e;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+        .badge-live {
+            background: #1f6feb;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 10px 24px;
+        }
+        .stat-item {
+            font-size: 12px;
+            color: #8b949e;
+        }
+        .stat-item span {
+            color: #58a6ff;
+            font-weight: 600;
+        }
+
+        /* CARD */
+        .card-custom {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+        }
+        .card-header-custom {
+            background-color: #1c2128;
+            border-bottom: 1px solid #30363d;
+            padding: 14px 20px;
+            border-radius: 8px 8px 0 0;
+        }
+        .card-header-custom h6 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #e6edf3;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* FORM */
+        .form-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+        }
+        .form-control {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            color: #e6edf3;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 6px;
+        }
+        .form-control:focus {
+            background-color: #0d1117;
+            border-color: #58a6ff;
+            color: #e6edf3;
+            box-shadow: 0 0 0 3px rgba(88,166,255,0.1);
+        }
+        .form-control::placeholder { color: #484f58; }
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.5);
+        }
+
+        /* BUTTON */
+        .btn-primary-custom {
+            background-color: #1f6feb;
+            border: none;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+            transition: background 0.2s;
+        }
+        .btn-primary-custom:hover { background-color: #388bfd; }
+
+        /* RAPAT ITEM */
+        .rapat-item {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            transition: border-color 0.2s;
+        }
+        .rapat-item:hover { border-color: #58a6ff; }
+        .rapat-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e6edf3;
+            margin-bottom: 6px;
+        }
+        .rapat-meta {
+            font-size: 12px;
+            color: #8b949e;
+            margin-bottom: 2px;
+        }
+        .rapat-meta span { color: #58a6ff; }
+        .badge-status {
+            background: #1f6feb22;
+            color: #58a6ff;
+            border: 1px solid #1f6feb55;
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .btn-hapus {
+            background: transparent;
+            border: 1px solid #30363d;
+            color: #f85149;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .btn-hapus:hover {
+            background: #f8514922;
+            border-color: #f85149;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: #484f58;
+        }
+        .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+        .empty-state p { font-size: 14px; }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #21262d;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 11px;
+            color: #484f58;
+            border-top: 1px solid #21262d;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-custom d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <span class="navbar-brand-text">⬡ MeetSync</span>
+            <span class="navbar-subtitle">Enterprise Meeting Scheduler</span>
+        </div>
+        <span class="badge-live">● LIVE</span>
+    </nav>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar d-flex gap-4">
+        <div class="stat-item">Total Rapat: <span id="statTotal">0</span></div>
+        <div class="stat-item">Akan Datang: <span id="statMendatang">0</span></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container py-4">
+        <div class="row g-4">
+
+            <!-- FORM -->
+            <div class="col-12">
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h6>+ Buat Jadwal Rapat</h6>
+                    </div>
+                    <div class="p-4">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Judul Rapat</label>
+                                <input type="text" id="judul" class="form-control" placeholder="Contoh: Weekly Sync — Tim Engineering">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Tanggal & Waktu</label>
+                                <input type="datetime-local" id="waktu" class="form-control">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Lokasi / Platform</label>
+                                <input type="text" id="lokasi" class="form-control" placeholder="Contoh: Google Meet / Ruang A">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Agenda</label>
+                                <input type="text" id="agenda" class="form-control" placeholder="Contoh: Review sprint, demo fitur baru">
+                            </div>
+                            <div class="col-12">
+                                <button onclick="tambahRapat()" class="btn-primary-custom w-100">Jadwalkan Rapat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAFTAR -->
+            <div class="col-12">
+                <div class="section-title">Daftar Jadwal Rapat</div>
+                <div id="daftarRapat"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">MeetSync v1.0 &nbsp;·&nbsp; Built by Mory &nbsp;·&nbsp; 2025</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let rapatList = JSON.parse(localStorage.getItem('rapatList')) || [];
+
+        function simpan() {
+            localStorage.setItem('rapatList', JSON.stringify(rapatList));
+            updateStats();
+        }
+
+        function updateStats() {
+            const now = new Date();
+            const mendatang = rapatList.filter(r => new Date(r.waktu) > now).length;
+            document.getElementById('statTotal').textContent = rapatList.length;
+            document.getElementById('statMendatang').textContent = mendatang;
+        }
+
+        function tambahRapat() {
+            const judul = document.getElementById('judul').value.trim();
+            const waktu = document.getElementById('waktu').value;
+            const lokasi = document.getElementById('lokasi').value.trim();
+            const agenda = document.getElementById('agenda').value.trim();
+
+            if (!judul || !waktu || !lokasi) {
+                alert('Judul, waktu, dan lokasi harus diisi!');
+                return;
+            }
+
+            rapatList.unshift({ id: Date.now(), judul, waktu, lokasi, agenda });
+            simpan();
+            render();
+
+            document.getElementById('judul').value = '';
+            document.getElementById('waktu').value = '';
+            document.getElementById('lokasi').value = '';
+            document.getElementById('agenda').value = '';
+        }
+
+        function hapusRapat(id) {
+            if (!confirm('Hapus jadwal rapat ini?')) return;
+            rapatList = rapatList.filter(r => r.id !== id);
+            simpan();
+            render();
+        }
+
+        function render() {
+            const container = document.getElementById('daftarRapat');
+            if (rapatList.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📋</div>
+                        <p>Belum ada jadwal rapat.<br>Buat jadwal pertama lo di atas.</p>
+                    </div>`;
+                return;
+            }
+
+            const now = new Date();
+            container.innerHTML = rapatList.map(r => {
+                const tgl = new Date(r.waktu);
+                const status = tgl > now ? 'Akan Datang' : 'Selesai';
+                return `
+                <div class="rapat-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="rapat-title">${r.judul}</div>
+                            <div class="rapat-meta">🕐 <span>${tgl.toLocaleString('id-ID', {dateStyle:'long', timeStyle:'short'})}</span></div>
+                            <div class="rapat-meta">📍 ${r.lokasi}</div>
+                            ${r.agenda ? `<div class="rapat-meta">📌 ${r.agenda}</div>` : ''}
+                            <div class="mt-2"><span class="badge-status">${status}</span></div>
+                        </div>
+                        <button onclick="hapusRapat(${r.id})" class="btn-hapus">Hapus</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        render();
+        updateStats();
+    </script>
+</body>
+</html>
